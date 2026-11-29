@@ -1,0 +1,54 @@
+name: FlyEnv Website Build
+
+on:
+  push:
+    branches: [master]
+    paths:
+      - build/website.build.yml
+
+permissions:
+  contents: read
+
+concurrency:
+  group: flyenv-website-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  build:
+    if: github.ref == 'refs/heads/master'
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - name: Check out FlyEnv-Doc
+        uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with:
+          persist-credentials: false
+
+      - name: Set up Node.js 24
+        uses: actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38 # v6
+        with:
+          node-version: '24'
+          package-manager-cache: false
+
+      - name: Install website dependencies
+        run: npx --yes yarn@1.22.22 install --frozen-lockfile --non-interactive --production=false
+
+      - name: Build the production website
+        env:
+          NODE_OPTIONS: --max-old-space-size=4096
+        run: npx --yes yarn@1.22.22 docs:build
+
+      - name: Prepare the website artifact
+        run: |
+          dist=docs/.vitepress/dist
+          test -s "$dist/index.html"
+          test -s "$dist/sitemap.xml"
+          mv "$dist" "$RUNNER_TEMP/flyenv-website"
+
+      - name: Upload the website artifact
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7
+        with:
+          name: flyenv-website-${{ github.sha }}-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/flyenv-website/
+          if-no-files-found: error
+          retention-days: 30

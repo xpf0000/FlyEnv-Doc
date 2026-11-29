@@ -1,0 +1,44 @@
+name: Notify FlyEnv Website Deployment
+
+on:
+  workflow_run:
+    workflows: [FlyEnv Website Build]
+    types: [completed]
+    branches: [master]
+
+permissions: {}
+
+jobs:
+  notify:
+    if: >-
+      github.event.workflow_run.conclusion == 'success' &&
+      github.event.workflow_run.event == 'push' &&
+      github.event.workflow_run.head_repository.full_name == github.repository
+    runs-on: ubuntu-latest
+    timeout-minutes: 65
+    steps:
+      - name: Notify Nest Admin
+        env:
+          WEBHOOK_URL: ${{ vars.FLYENV_WEBSITE_WEBHOOK_URL }}
+          WEBHOOK_SECRET: ${{ secrets.FLYENV_WEBSITE_WEBHOOK_SECRET }}
+          RUN_ID: ${{ github.event.workflow_run.id }}
+          RUN_ATTEMPT: ${{ github.event.workflow_run.run_attempt }}
+          RUN_NUMBER: ${{ github.event.workflow_run.run_number }}
+        run: |
+          case "$WEBHOOK_URL" in
+            https://*) ;;
+            *) echo 'Configure FLYENV_WEBSITE_WEBHOOK_URL as an HTTPS URL' >&2; exit 1 ;;
+          esac
+          if [ -z "$WEBHOOK_SECRET" ]; then
+            echo 'Configure FLYENV_WEBSITE_WEBHOOK_SECRET' >&2
+            exit 1
+          fi
+          payload=$(printf '{"runId":%s,"runAttempt":%s,"runNumber":%s}' "$RUN_ID" "$RUN_ATTEMPT" "$RUN_NUMBER")
+          status=$(curl --proto '=https' --fail --silent --show-error \
+            --connect-timeout 10 --max-time 20 --retry 125 --retry-delay 30 --retry-max-time 3660 \
+            --header "Authorization: Bearer $WEBHOOK_SECRET" \
+            --header 'Content-Type: application/json' \
+            --data-binary "$payload" --output /dev/null --write-out '%{http_code}' \
+            --url "$WEBHOOK_URL")
+          echo "Webhook HTTP $status"
+          test "$status" = 202
