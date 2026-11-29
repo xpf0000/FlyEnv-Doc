@@ -34,11 +34,29 @@ jobs:
             exit 1
           fi
           payload=$(printf '{"runId":%s,"runAttempt":%s,"runNumber":%s}' "$RUN_ID" "$RUN_ATTEMPT" "$RUN_NUMBER")
-          status=$(curl --proto '=https' --fail --silent --show-error \
-            --connect-timeout 10 --max-time 20 --retry 125 --retry-delay 30 --retry-max-time 3660 \
-            --header "Authorization: Bearer $WEBHOOK_SECRET" \
-            --header 'Content-Type: application/json' \
-            --data-binary "$payload" --output /dev/null --write-out '%{http_code}' \
-            --url "$WEBHOOK_URL")
-          echo "Webhook HTTP $status"
-          test "$status" = 202
+          response=$(mktemp)
+          trap 'rm -f "$response"' EXIT
+          deadline=$((SECONDS + 3660))
+          while [ "$SECONDS" -lt "$deadline" ]; do
+            : > "$response"
+            if ! status=$(curl --proto '=https' --silent --show-error \
+              --connect-timeout 10 --max-time 20 --max-filesize 16384 \
+              --header "Authorization: Bearer $WEBHOOK_SECRET" \
+              --header 'Content-Type: application/json' \
+              --data-binary "$payload" --output "$response" --write-out '%{http_code}' \
+              --url "$WEBHOOK_URL"); then
+              status=000
+            fi
+            if [ "$status" = 202 ]; then
+              echo 'Webhook HTTP 202'
+              exit 0
+            fi
+            detail=$(jq -rs 'first | (.error // .message) | strings | gsub("[[:cntrl:]]"; " ") | .[:300]' "$response" 2>/dev/null || true)
+            printf 'Webhook HTTP %s%s\n' "$status" "${detail:+: $detail}" >&2
+            case "$status" in
+              000|408|429|5??) sleep 30 ;;
+              *) exit 1 ;;
+            esac
+          done
+          echo 'Webhook retry window expired' >&2
+          exit 1
