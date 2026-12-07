@@ -32,14 +32,14 @@
     switch (os) {
       case 'Windows':
         downloadUrl =
-          'https://github.com/xpf0000/FlyEnv/releases/download/v4.8.5/FlyEnv.Setup.4.8.5.exe'
+          'https://github.com/xpf0000/FlyEnv/releases/download/v4.21.2/FlyEnv-Setup-4.21.2.exe'
         break
       case 'MacOS_X86':
-        downloadUrl = 'https://github.com/xpf0000/FlyEnv/releases/download/v4.8.5/FlyEnv-4.8.5.dmg'
+        downloadUrl = 'https://github.com/xpf0000/FlyEnv/releases/download/v4.21.2/FlyEnv-4.21.2.dmg'
         break
       case 'MacOS_ARM64':
         downloadUrl =
-          'https://github.com/xpf0000/FlyEnv/releases/download/v4.8.5/FlyEnv-4.8.5-arm64.dmg'
+          'https://github.com/xpf0000/FlyEnv/releases/download/v4.21.2/FlyEnv-4.21.2-arm64.dmg'
         break
       default:
         const url = window.location.href.includes('/zh/')
