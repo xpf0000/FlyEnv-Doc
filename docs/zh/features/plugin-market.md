@@ -2,7 +2,7 @@
 layout: doc
 titleTemplate: false
 title: 'FlyEnv 插件市场：按需添加模块'
-description: '探索 FlyEnv 插件，包括 SamWaf、持久化 AI 记忆、数据库集群、Kafka、llama.cpp、OpenSearch、SQL Server 和常用终端命令管理，按需扩展开发环境。'
+description: '探索 FlyEnv 插件，包括 frp 隧道、SamWaf、持久化 AI 记忆、数据库集群、Kafka、llama.cpp、OpenSearch、SQL Server 和常用终端命令管理，按需扩展开发环境。'
 ---
 
 # FlyEnv 插件市场
@@ -19,6 +19,7 @@ description: '探索 FlyEnv 插件，包括 SamWaf、持久化 AI 记忆、数�
 
 这些可选模块涵盖网站防护、持久化 AI 记忆、本地服务、AI 推理和日常终端任务：
 
+- 使用 **[frp 客户端（frpc）](/zh/features/frpc)** 将本地服务连接到 frp 服务端。在负责接收连接的主机上安装 **[frp 服务端（frps）](/zh/features/frps)**。
 - **[SamWaf](/zh/features/samwaf)：** 在本地站点前方运行轻量级 Web 应用防火墙，管理版本与服务，并打开其 Web 管理面板。
 - **[AI Memory](/zh/features/ai-memory)：** 通过 MCP 为 AI 编程助手提供持久化本地记忆，支持全局与项目范围、3D 记忆星图、客户端接入、备份和恢复。
 - **[NTP Server](/zh/features/ntp-server)** 通过 NTP 向本地测试客户端返回实时、偏移或冻结时间。

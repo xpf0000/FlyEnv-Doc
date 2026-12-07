@@ -81,6 +81,8 @@ const featureSlugs = [
   'zig',
   'zincsearch',
   'plugin-market',
+  'frpc',
+  'frps',
   'samwaf',
   'ai-memory',
   'ntp-server',
@@ -95,6 +97,8 @@ const featureSlugs = [
 ]
 
 const featureLabelsEn: Record<string, string> = {
+  frpc: 'frp Client (frpc)',
+  frps: 'frp Server (frps)',
   samwaf: 'SamWaf',
   'ai-memory': 'AI Memory',
   'ntp-server': 'NTP Server',
@@ -175,6 +179,8 @@ const featureLabelsEn: Record<string, string> = {
 }
 
 const featureLabelsZh: Record<string, string> = {
+  frpc: 'frp 客户端（frpc）',
+  frps: 'frp 服务端（frps）',
   samwaf: 'SamWaf',
   'ai-memory': 'AI Memory',
   'ntp-server': 'NTP Server',
@@ -255,6 +261,8 @@ const featureLabelsZh: Record<string, string> = {
 }
 
 const featureLabelsId: Record<string, string> = {
+  frpc: 'Klien frp (frpc)',
+  frps: 'Server frp (frps)',
   samwaf: 'SamWaf',
   'ai-memory': 'AI Memory',
   'ntp-server': 'NTP Server',
@@ -335,6 +343,8 @@ const featureLabelsId: Record<string, string> = {
 }
 
 const featureLabelsEs: Record<string, string> = {
+  frpc: 'Cliente frp (frpc)',
+  frps: 'Servidor frp (frps)',
   samwaf: 'SamWaf',
   'ai-memory': 'AI Memory',
   'ntp-server': 'NTP Server',
@@ -415,6 +425,8 @@ const featureLabelsEs: Record<string, string> = {
 }
 
 const featureLabelsVi: Record<string, string> = {
+  frpc: 'Máy khách frp (frpc)',
+  frps: 'Máy chủ frp (frps)',
   samwaf: 'SamWaf',
   'ai-memory': 'AI Memory',
   'ntp-server': 'NTP Server',
@@ -511,7 +523,7 @@ const featureGroups = [
     id: 'Pasar Plugin & Modul Tambahan',
     es: 'Complementos y módulos opcionales',
     vi: 'Plugin Market & Module tùy chọn',
-    slugs: ['plugin-market', 'samwaf', 'ai-memory', 'ntp-server', 'mysql-cluster', 'mariadb-cluster', 'kafka', 'llama-cpp', 'opensearch', 'mssql', 'dameng', 'command-shortcuts']
+    slugs: ['plugin-market', 'frpc', 'frps', 'samwaf', 'ai-memory', 'ntp-server', 'mysql-cluster', 'mariadb-cluster', 'kafka', 'llama-cpp', 'opensearch', 'mssql', 'dameng', 'command-shortcuts']
   },
   {
     key: 'runtimes',
@@ -746,8 +758,16 @@ export default defineConfigWithTheme({
       return items.filter(({ url }) => !/^(?:(?:zh|id|es|vi)\/)?(?:404|sponsor|payment-success)$/.test(url))
     }
   },
-  transformPageData(pageData) {
+  transformPageData(pageData, { siteConfig }) {
     const relativePath = pageData.relativePath.replace(/\.md$/, '')
+    const featurePath = pageData.relativePath.replace(/^(zh|id|es|vi)\//, '')
+    if (featurePath.startsWith('features/')) {
+      const locales = Object.keys(featureLabels) as SeoLocale[]
+      const available = locales.filter((locale) =>
+        siteConfig.pages.includes(locale === 'en' ? featurePath : `${locale}/${featurePath}`)
+      )
+      if (available.length < locales.length) pageData.frontmatter.availableLocales = available
+    }
     const localizedSolutionMatch = relativePath.match(/^(zh|id|es|vi)\/solutions\/([^/]+)$/)
     let preferredDescription: string | undefined
     if (localizedSolutionMatch) {
@@ -764,7 +784,7 @@ export default defineConfigWithTheme({
     })
     return pageData
   },
-  transformHead({ page, title, description, head }) {
+  transformHead({ page, pageData, siteConfig, title, description, head }) {
     return buildSeoHead({
       page,
       title,
@@ -772,7 +792,10 @@ export default defineConfigWithTheme({
       head,
       host: AppHost,
       socialImage,
-      featureSlugs,
+      featureSlugs: /^(?:(?:zh|id|es|vi)\/)?features\.md$/.test(page)
+        ? featureSlugs.filter((slug) => siteConfig.pages.includes(page.replace(/\.md$/, `/${slug}.md`)))
+        : featureSlugs,
+      availableLocales: pageData.frontmatter.availableLocales,
       featureLabels
     })
   },
@@ -948,6 +971,8 @@ export default defineConfigWithTheme({
               text: 'Plugin Market & Optional Modules',
               items: [
                 { text: 'Plugin Market', link: '/features/plugin-market' },
+                { text: 'frp Client (frpc)', link: '/features/frpc' },
+                { text: 'frp Server (frps)', link: '/features/frps' },
                 { text: 'SamWaf', link: '/features/samwaf' },
                 { text: 'AI Memory', link: '/features/ai-memory' },
                 { text: 'NTP Server', link: '/features/ntp-server' },

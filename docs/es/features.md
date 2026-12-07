@@ -94,6 +94,7 @@ import llamaCppLogo from '../components/SVG/LlamaCpp.svg'
 import commandShortcutsLogo from '../components/SVG/CommandShortcuts.svg'
 import samWafLogo from '../components/SVG/SamWaf.svg'
 import aiMemoryLogo from '../components/SVG/AIMemory.svg'
+import frpLogo from '../components/SVG/Frp.svg'
 import ntpServerLogo from '../components/SVG/NTPServer.svg'
 
 const categories = [
@@ -209,6 +210,8 @@ const categories = [
     description: 'Añade las integraciones que necesites y gestiona sus runtimes, servicios y herramientas desde FlyEnv.', tone: 'bg-sky-50 text-sky-700',
     items: [
       { name: 'Catálogo de complementos', detail: 'Descubre, instala y actualiza módulos opcionales.', href: '/es/features/plugin-market', logo: 'https://oss.macphpstudy.com/image/app-icon.png' },
+      { name: 'Cliente frp (frpc)', detail: 'Accede a servicios locales mediante un puerto o dominio del servidor frp.', href: '/es/features/frpc', logo: frpLogo },
+      { name: 'Servidor frp (frps)', detail: 'Acepta conexiones de clientes frp y reenvía el tráfico a sus servicios locales.', href: '/es/features/frps', logo: frpLogo },
       { name: 'SamWaf', detail: 'Ejecuta un firewall de aplicaciones web delante de tus sitios locales.', href: '/es/features/samwaf', logo: samWafLogo },
       { name: 'AI Memory', detail: 'Conserva las memorias locales de tus agentes entre sesiones y proyectos.', href: '/es/features/ai-memory', logo: aiMemoryLogo },
       { name: 'NTP Server', detail: 'Sirve la hora actual, desfasada o congelada a clientes de prueba locales.', href: '/es/features/ntp-server', logo: ntpServerLogo },

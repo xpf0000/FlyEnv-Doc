@@ -75,6 +75,7 @@ import commandShortcutsLogo from './components/SVG/CommandShortcuts.svg'
 import samWafLogo from './components/SVG/SamWaf.svg'
 import aiMemoryLogo from './components/SVG/AIMemory.svg'
 import ntpServerLogo from './components/SVG/NTPServer.svg'
+import frpLogo from './components/SVG/Frp.svg'
 
 const categories = [
   {
@@ -189,6 +190,8 @@ const categories = [
     description: 'Install optional integrations and manage their runtimes, services and specialized tools inside FlyEnv.', tone: 'bg-sky-50 text-sky-700',
     items: [
       { name: 'Plugin Market', detail: 'Discover, install and update optional modules.', href: '/features/plugin-market', logo: 'https://oss.macphpstudy.com/image/app-icon.png' },
+      { name: 'frp Client (frpc)', detail: 'Forward local services through an frp server using ports or hostnames.', href: '/features/frpc', logo: frpLogo },
+      { name: 'frp Server (frps)', detail: 'Run the server that accepts frp clients and routes traffic to them.', href: '/features/frps', logo: frpLogo },
       { name: 'SamWaf', detail: 'Run a web application firewall in front of local sites.', href: '/features/samwaf', logo: samWafLogo },
       { name: 'AI Memory', detail: 'Keep local agent memories across sessions and projects.', href: '/features/ai-memory', logo: aiMemoryLogo },
       { name: 'NTP Server', detail: 'Serve real, offset or frozen time to local test clients.', href: '/features/ntp-server', logo: ntpServerLogo },

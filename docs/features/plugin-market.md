@@ -2,7 +2,7 @@
 layout: doc
 titleTemplate: false
 title: 'Plugin Market: Add Optional Modules to FlyEnv'
-description: 'Explore FlyEnv plugins for SamWaf, persistent AI memory, database clusters, Kafka, llama.cpp, OpenSearch, SQL Server and saved terminal commands.'
+description: 'Explore FlyEnv plugins for frp tunnels, SamWaf, persistent AI memory, database clusters, Kafka, llama.cpp, OpenSearch, SQL Server and saved terminal commands.'
 ---
 
 # Plugin Market in FlyEnv
@@ -19,6 +19,7 @@ Open **Settings → Plugin Market** to browse official plugins, manage installed
 
 Explore optional modules for website protection, persistent AI memory, local services, AI inference and everyday terminal tasks:
 
+- **[frp Client (frpc)](/features/frpc)** connects local services to an frp server. Install **[frp Server (frps)](/features/frps)** on the host that will accept those connections.
 - **[SamWaf](/features/samwaf):** run a lightweight web application firewall in front of local sites, manage its versions and service, and open its web administration panel.
 - **[AI Memory](/features/ai-memory):** give AI coding agents persistent local memory through MCP, with global and project scopes, a 3D memory map, client setup, backup and restore.
 - **[NTP Server](/features/ntp-server)** serves real, offset or frozen time to local test clients over NTP.

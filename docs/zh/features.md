@@ -74,6 +74,7 @@ import llamaCppLogo from '../components/SVG/LlamaCpp.svg'
 import commandShortcutsLogo from '../components/SVG/CommandShortcuts.svg'
 import samWafLogo from '../components/SVG/SamWaf.svg'
 import aiMemoryLogo from '../components/SVG/AIMemory.svg'
+import frpLogo from '../components/SVG/Frp.svg'
 import ntpServerLogo from '../components/SVG/NTPServer.svg'
 
 const categories = [
@@ -189,6 +190,8 @@ const categories = [
     description: '按需安装集成模块，在 FlyEnv 中管理运行时、服务和专用工具。', tone: 'bg-sky-50 text-sky-700',
     items: [
       { name: '插件市场', detail: '发现、安装和更新可选模块。', href: '/zh/features/plugin-market', logo: 'https://oss.macphpstudy.com/image/app-icon.png' },
+      { name: 'frp 客户端（frpc）', detail: '通过 frp 服务端的端口或域名访问本地服务。', href: '/zh/features/frpc', logo: frpLogo },
+      { name: 'frp 服务端（frps）', detail: '接收 frp 客户端连接，将外部请求转发给对应的本地服务。', href: '/zh/features/frps', logo: frpLogo },
       { name: 'SamWaf', detail: '在本地站点前方运行 Web 应用防火墙。', href: '/zh/features/samwaf', logo: samWafLogo },
       { name: 'AI Memory', detail: '为 AI 编程助手保存跨会话的本地记忆。', href: '/zh/features/ai-memory', logo: aiMemoryLogo },
       { name: 'NTP Server', detail: '为本地测试客户端提供实时、偏移或冻结时间。', href: '/zh/features/ntp-server', logo: ntpServerLogo },

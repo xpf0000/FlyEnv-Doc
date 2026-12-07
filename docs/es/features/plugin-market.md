@@ -2,7 +2,7 @@
 layout: doc
 titleTemplate: false
 title: 'Complementos de FlyEnv: añade módulos según tu proyecto'
-description: 'Explora los complementos de FlyEnv para SamWaf, memoria persistente de IA, clústeres de bases de datos, Kafka, llama.cpp, OpenSearch, SQL Server y comandos guardados del terminal.'
+description: 'Explora los complementos de FlyEnv para túneles frp, SamWaf, memoria persistente de IA, clústeres de bases de datos, Kafka, llama.cpp, OpenSearch, SQL Server y comandos guardados del terminal.'
 ---
 
 # Catálogo de complementos de FlyEnv
@@ -19,6 +19,7 @@ Abre **Settings → Plugin Market** para explorar los complementos oficiales, ge
 
 Los módulos opcionales cubren protección de sitios web, memoria persistente de IA, servicios locales, inferencia de IA y tareas habituales del terminal:
 
+- **[Cliente frp (frpc)](/es/features/frpc)** conecta tus servicios locales con un servidor frp. Instala **[Servidor frp (frps)](/es/features/frps)** en el equipo que recibirá esas conexiones.
 - **[SamWaf](/es/features/samwaf):** ejecuta un firewall ligero de aplicaciones web delante de tus sitios locales, gestiona sus versiones y servicio y abre su panel de administración web.
 - **[AI Memory](/es/features/ai-memory):** proporciona memoria local persistente a los agentes de programación con IA mediante MCP, con ámbitos globales y por proyecto, un mapa de memorias en 3D, configuración de clientes, copias de seguridad y restauración.
 - **[NTP Server](/es/features/ntp-server)** sirve la hora actual, desfasada o congelada a clientes de prueba locales mediante NTP.

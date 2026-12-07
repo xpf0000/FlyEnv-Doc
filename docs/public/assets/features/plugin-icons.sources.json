@@ -1,4 +1,8 @@
 {
+  "Frp.svg": {
+    "source": "FlyEnv/plugins/frpc/render/icon.svg",
+    "note": "The frp Client and frp Server plugins share this glyph."
+  },
   "dameng.png": {
     "source": "https://www.dameng.com/static/cn/images/favicon.ico",
     "conversion": "Lossless ICO to PNG; original colors and transparency preserved."

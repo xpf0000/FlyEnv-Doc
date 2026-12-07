@@ -74,6 +74,7 @@ import llamaCppLogo from '../components/SVG/LlamaCpp.svg'
 import commandShortcutsLogo from '../components/SVG/CommandShortcuts.svg'
 import samWafLogo from '../components/SVG/SamWaf.svg'
 import aiMemoryLogo from '../components/SVG/AIMemory.svg'
+import frpLogo from '../components/SVG/Frp.svg'
 import ntpServerLogo from '../components/SVG/NTPServer.svg'
 
 const categories = [
@@ -189,6 +190,8 @@ const categories = [
     description: 'Tambahkan integrasi sesuai kebutuhan, lalu kelola runtime, layanan, dan alat khusus langsung di FlyEnv.', tone: 'bg-sky-50 text-sky-700',
     items: [
       { name: 'Pasar Plugin', detail: 'Temukan, instal, dan perbarui modul tambahan.', href: '/id/features/plugin-market', logo: 'https://oss.macphpstudy.com/image/app-icon.png' },
+      { name: 'Klien frp (frpc)', detail: 'Akses layanan lokal melalui port atau nama host pada server frp.', href: '/id/features/frpc', logo: frpLogo },
+      { name: 'Server frp (frps)', detail: 'Terima koneksi dari klien frp dan teruskan lalu lintas ke layanan lokal.', href: '/id/features/frps', logo: frpLogo },
       { name: 'SamWaf', detail: 'Jalankan firewall aplikasi web di depan situs lokal.', href: '/id/features/samwaf', logo: samWafLogo },
       { name: 'AI Memory', detail: 'Simpan memori agen secara lokal lintas sesi dan proyek.', href: '/id/features/ai-memory', logo: aiMemoryLogo },
       { name: 'NTP Server', detail: 'Sajikan waktu nyata, waktu dengan selisih tetap, atau waktu beku ke klien uji lokal.', href: '/id/features/ntp-server', logo: ntpServerLogo },

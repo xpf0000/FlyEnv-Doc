@@ -2,7 +2,7 @@
 layout: doc
 titleTemplate: false
 title: 'Pasar Plugin FlyEnv: Tambahkan Modul Sesuai Kebutuhan'
-description: 'Jelajahi plugin FlyEnv untuk SamWaf, memori AI persisten, cluster database, Kafka, llama.cpp, OpenSearch, SQL Server, dan perintah terminal tersimpan.'
+description: 'Jelajahi plugin FlyEnv untuk terowongan frp, SamWaf, memori AI persisten, cluster database, Kafka, llama.cpp, OpenSearch, SQL Server, dan perintah terminal tersimpan.'
 ---
 
 # Pasar Plugin FlyEnv
@@ -19,6 +19,7 @@ Buka **Settings → Plugin Market** untuk melihat plugin resmi, mengelola plugin
 
 Modul tambahan ini mencakup perlindungan situs web, memori AI persisten, layanan lokal, inferensi AI, dan tugas terminal sehari-hari:
 
+- **[Klien frp (frpc)](/id/features/frpc)** menghubungkan layanan lokal ke server frp. Pasang **[Server frp (frps)](/id/features/frps)** pada mesin yang menerima koneksi tersebut.
 - **[SamWaf](/id/features/samwaf):** jalankan firewall aplikasi web ringan di depan situs lokal, kelola versi dan layanannya, lalu buka panel administrasi webnya.
 - **[AI Memory](/id/features/ai-memory):** berikan memori lokal persisten kepada agen pemrograman AI melalui MCP, dengan cakupan global dan proyek, peta memori 3D, penyiapan klien, pencadangan, dan pemulihan.
 - **[NTP Server](/id/features/ntp-server)** menyajikan waktu saat ini, waktu dengan selisih tetap, atau waktu beku ke klien uji lokal melalui NTP.

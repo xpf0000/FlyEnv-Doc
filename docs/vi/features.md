@@ -74,6 +74,7 @@ import llamaCppLogo from '../components/SVG/LlamaCpp.svg'
 import commandShortcutsLogo from '../components/SVG/CommandShortcuts.svg'
 import samWafLogo from '../components/SVG/SamWaf.svg'
 import aiMemoryLogo from '../components/SVG/AIMemory.svg'
+import frpLogo from '../components/SVG/Frp.svg'
 import ntpServerLogo from '../components/SVG/NTPServer.svg'
 
 const categories = [
@@ -189,6 +190,8 @@ const categories = [
     description: 'Cài đặt các tích hợp tùy chọn và quản lý runtime, dịch vụ cùng công cụ chuyên biệt của chúng ngay trong FlyEnv.', tone: 'bg-sky-50 text-sky-700',
     items: [
       { name: 'Plugin Market', detail: 'Khám phá, cài đặt và cập nhật module tùy chọn.', href: '/vi/features/plugin-market', logo: 'https://oss.macphpstudy.com/image/app-icon.png' },
+      { name: 'Máy khách frp (frpc)', detail: 'Truy cập dịch vụ cục bộ qua cổng hoặc tên miền trên máy chủ frp.', href: '/vi/features/frpc', logo: frpLogo },
+      { name: 'Máy chủ frp (frps)', detail: 'Nhận kết nối từ máy khách frp và chuyển tiếp lưu lượng đến dịch vụ cục bộ.', href: '/vi/features/frps', logo: frpLogo },
       { name: 'SamWaf', detail: 'Chạy tường lửa ứng dụng web trước các trang web cục bộ.', href: '/vi/features/samwaf', logo: samWafLogo },
       { name: 'AI Memory', detail: 'Giữ bộ nhớ cục bộ của tác nhân qua nhiều phiên và dự án.', href: '/vi/features/ai-memory', logo: aiMemoryLogo },
       { name: 'NTP Server', detail: 'Cung cấp giờ thực, giờ có độ lệch hoặc giờ đóng băng cho máy khách kiểm thử.', href: '/vi/features/ntp-server', logo: ntpServerLogo },

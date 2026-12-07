@@ -1,6 +1,7 @@
 import DefaultTheme from 'vitepress/theme'
 import './custom.css'
-import { h } from 'vue'
+import { computed, h, provide } from 'vue'
+import { dataSymbol, useData } from 'vitepress'
 import { AsyncComponentShow } from '../../components/AsyncComponent.ts'
 import AppFeedbackBtn from '../../components/AppFeedback/btn.vue'
 import AppDownBtn from '../../components/AppDownButton/index.vue'
@@ -158,10 +159,23 @@ function installAnalyticsClickTracking() {
 
 export default {
   extends: DefaultTheme,
-  Layout() {
-    return h(DefaultTheme.Layout, null, {
-      'layout-bottom': () => h(AppFriendLink)
-    })
+  Layout: {
+    setup() {
+      const data = useData()
+      const site = computed(() => {
+        const available = data.frontmatter.value.availableLocales
+        const site = data.site.value
+        if (!available) return site
+        const locales = Object.fromEntries(Object.entries(site.locales).filter(([key]) =>
+          available.includes(key === 'root' ? 'en' : key)
+        ))
+        return { ...site, locales }
+      })
+      provide(dataSymbol, { ...data, site })
+      return () => h(DefaultTheme.Layout, null, {
+        'layout-bottom': () => h(AppFriendLink)
+      })
+    }
   },
   enhanceApp({ app, router }) {
     app.component('AppDownBtn', AppDownBtn)

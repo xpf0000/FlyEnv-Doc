@@ -2,7 +2,7 @@
 layout: doc
 titleTemplate: false
 title: 'Plugin Market: thêm module tùy chọn vào FlyEnv | FlyEnv'
-description: 'Khám phá các plugin FlyEnv cho SamWaf, bộ nhớ AI bền vững, cụm cơ sở dữ liệu, Kafka, llama.cpp, OpenSearch, SQL Server và lệnh terminal đã lưu.'
+description: 'Khám phá các plugin FlyEnv cho đường hầm frp, SamWaf, bộ nhớ AI bền vững, cụm cơ sở dữ liệu, Kafka, llama.cpp, OpenSearch, SQL Server và lệnh terminal đã lưu.'
 ---
 
 # Plugin Market trong FlyEnv
@@ -19,6 +19,7 @@ Mở **Settings → Plugin Market** để duyệt các plugin chính thức, qu�
 
 Khám phá các module tùy chọn để bảo vệ website, lưu bộ nhớ AI bền vững, chạy dịch vụ local, suy luận AI và thực hiện các tác vụ terminal hằng ngày:
 
+- **[Máy khách frp (frpc)](/vi/features/frpc)** kết nối dịch vụ cục bộ với máy chủ frp. Cài **[Máy chủ frp (frps)](/vi/features/frps)** trên máy tiếp nhận các kết nối đó.
 - **[SamWaf](/vi/features/samwaf):** chạy tường lửa ứng dụng web nhẹ trước các trang web cục bộ, quản lý phiên bản và dịch vụ, đồng thời mở trang quản trị web.
 - **[AI Memory](/vi/features/ai-memory):** cung cấp bộ nhớ cục bộ bền vững cho tác nhân lập trình AI qua MCP, với phạm vi toàn cục và dự án, bản đồ bộ nhớ 3D, thiết lập ứng dụng khách, sao lưu và khôi phục.
 - **[NTP Server](/vi/features/ntp-server)** cung cấp giờ thực, giờ có độ lệch hoặc giờ đóng băng cho máy khách kiểm thử qua NTP.
